@@ -176,26 +176,7 @@ ros2 launch smart_perception realsense_rviz.launch.py   # RealSense + smart_move
 
 ---
 
-## 9. 알려진 문제와 빠진 것
+## 9. 문제
 
-1. **`src/smart`는 08-29 URDF입니다.** 세 설정의 SRDF는 이 URDF로 생성되었고 조인트/링크 이름이 모두 일치합니다(자동 검사 완료).
-   - 대회 최종 URDF(09-02)는 `history/2026-09-02_smart_urdf_final/`에 있습니다. `urdf/`, `meshes/visual/`을 `src/smart/` 위에 덮어쓰면 됩니다.
-   - 09-02 URDF도 조인트 이름은 같습니다. 다만 Nav2 통합용으로 루트가 `nav_base_link`로 바뀌어 SRDF 가상 조인트 `world → base_link`와 맞지 않습니다. MoveIt은 이 가상 조인트를 경고와 함께 건너뛰고, `static_virtual_joint_tfs`가 내보내는 `world → base_link` TF는 RSP의 `nav_base_link → base_link`와 부모가 겹칩니다.
-   - 그래서 데모용으로는 08-29를 `src/`에 두었습니다.
-2. **`sensors_3d.yaml`**: `src/`의 세 설정에 있는 파일은 Setup Assistant 템플릿(`/head_mount_kinect/...`)이라 `/smart/desk/points`를 구독하지 않습니다. 실제 데스크 Octomap 설정은 팀원 업로드 사본(`history/2026-08-25_...`, `history/2026-08-30_...`)에만 있습니다(`octomap_frame: map`).
-3. **모션 파일**
-   - `src/smart_star_moveit_config/config/motion_library/chicken.yaml` (09-05 11:05 초안)은 36행 들여쓰기 오류로 YAML 파싱에 실패합니다. 원본 그대로 두었습니다. 정상 버전은 `smart_moveit_config`의 `chicken.yaml`(13:06)이고, 노드는 그쪽을 읽습니다.
-   - `hello2.yaml`은 그리퍼 4축을 포함한 19축이라, `play_motion()`의 15축 순서 검사에서 거부됩니다. `ik_solver_0831_dd.py`의 `main()`에서도 `hello2` 호출은 주석 처리되어 있습니다.
-4. **`smart_moveit_config/config/initial_positions.yaml`**: 로컬 파일은 대회 후(09-27, cuMotion 작업 중) `L_arm_joint 0 → 0.150`으로 수정되어 있었습니다. 그래서 대회 당시 값(08-30 zip, 0)을 넣었습니다.
-5. **스크립트**는 대회 후 추가된 cuMotion 백엔드 스위치(`motion_backend`)가 들어가기 전의 사본입니다. cuMotion 작업은 별도 저장소에 있습니다.
-6. **하드코딩된 값**:
-   - 노드 `main()`의 목표 좌표, 책상 박스 크기와 위치
-   - 프레임 `base_link`
-   - 모션 라이브러리 경로 대체값 `Path(__file__).parent / "smart_moveit_config"` (원래 `~/ros2_ws/src`에서 실행하던 구조)
-   - `src/smart/config/gazebo.launch.py` 34행 주석의 `/home/dohyeon/ros2_ws/...`
-   - 카메라 토픽 `/camera/camera/...`, `/smart/d435i/depth/points`
-7. **빠진 것**:
-   - YOLO 가중치 `yolo11n-seg.pt` (6 MB, 제외)
-   - 작업영역 메시를 만든 스크립트와 점 데이터 (`find_workspace.py`, `bake_stl.py`, `valid_points*.npy` 등)는 팀원 업로드 `smart` 패키지 안에만 있고 작성자가 불분명해서 제외했습니다. 결과물 STL만 포함했습니다.
-   - 시나리오 상위 로직(순찰, 가스 감지, Gemini 승인, TCP 통신)은 팀원 코드라 포함하지 않았습니다.
-8. 패키지 메타데이터의 `ros-industrial` / `olmer@gmail.com`, `TODO@email.com`, URDF 머리말의 `brawner@gmail.com`은 템플릿과 SolidWorks exporter의 기본 문구입니다.
+본 자료들은 대회가 모두 끝난후 한번에 업로드한 자료로 대회중 임시로 교체하거나 고정시켜둔 값들이 적용되어있다.
+또한 개인 작업한 자료들이기 때문에 팀원들이 작업한 연계 자료들은 빠져있다.
