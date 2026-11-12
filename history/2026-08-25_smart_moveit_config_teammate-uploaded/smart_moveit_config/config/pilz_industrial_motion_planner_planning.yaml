@@ -1,0 +1,15 @@
+planning_plugins:
+  - pilz_industrial_motion_planner/CommandPlanner
+default_planner_config: PTP
+request_adapters:
+  - default_planning_request_adapters/ResolveConstraintFrames
+  - default_planning_request_adapters/ValidateWorkspaceBounds
+  - default_planning_request_adapters/CheckStartStateBounds
+  - default_planning_request_adapters/CheckStartStateCollision
+response_adapters:
+  # CIRC의 interim point는 경로 제약이 아니라 원호 정의용 메타데이터다.
+  # ValidateSolution은 이를 모든 궤적 점에 적용해 정상 CIRC도 거부한다.
+  - default_planning_response_adapters/DisplayMotionPath
+capabilities: >-
+  pilz_industrial_motion_planner/MoveGroupSequenceAction
+  pilz_industrial_motion_planner/MoveGroupSequenceService

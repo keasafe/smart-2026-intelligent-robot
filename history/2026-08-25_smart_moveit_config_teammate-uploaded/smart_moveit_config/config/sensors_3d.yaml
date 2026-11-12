@@ -1,0 +1,15 @@
+sensors:
+  - desk_pointcloud_sensor
+
+octomap_frame: map
+octomap_resolution: 0.02
+
+desk_pointcloud_sensor:
+  sensor_plugin: occupancy_map_monitor/PointCloudOctomapUpdater
+  point_cloud_topic: /smart/desk/points
+  max_range: 1.6
+  point_subsample: 4
+  padding_offset: 0.05
+  padding_scale: 1.0
+  max_update_rate: 15.0
+  filtered_cloud_topic: /smart/desk/filtered_points

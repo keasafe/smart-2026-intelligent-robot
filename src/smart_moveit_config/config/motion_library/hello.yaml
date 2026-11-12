@@ -1,0 +1,45 @@
+motion_name: hello
+
+joints:
+  - spine_joint
+  - L_shoulder_joint1
+  - L_shoulder_joint2
+  - L_elbow_joint
+  - L_arm_joint
+  - L_wrist_joint1
+  - L_wrist_joint2
+  - L_wrist_joint3
+  - R_shoulder_joint1
+  - R_shoulder_joint2
+  - R_elbow_joint
+  - R_arm_joint
+  - R_wrist_joint1
+  - R_wrist_joint2
+  - R_wrist_joint3
+
+
+points:
+  - time: 5.0
+    positions:
+      [0.235, -2.268928, 1.134464, -0.349066, 0.436332, 0.349066, -0.349066, 0.0,
+       0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  - time: 7.0
+    positions:
+      [0.235, -2.268928, 0.0, -0.349066, 0.523599, -0.523599, 0.174533, 0.349066,
+       0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  - time: 9.0
+    positions:
+      [0.235, -2.268928, 1.134464, -0.349066, 0.436332, 0.349066, -0.349066, 0.0,
+       0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  - time: 11.0
+    positions:
+      [0.235, -2.268928, 0.0, -0.349066, 0.523599, -0.523599, 0.174533, 0.349066,
+       0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+
+  - time: 14.0
+    positions:
+      [0.235, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+       0.0, 0.0, 0.0, 0.0, 0.0]

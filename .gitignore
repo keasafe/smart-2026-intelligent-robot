@@ -1,0 +1,12 @@
+build/
+install/
+log/
+__pycache__/
+*.pyc
+.DS_Store
+._*
+*.zip
+# YOLO weights are not committed (download yolo11n-seg.pt separately)
+*.pt
+*.onnx
+*.engine
