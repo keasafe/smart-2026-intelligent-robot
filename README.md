@@ -7,7 +7,7 @@
 | 출품작 | **FabGuard** (팀 SMART, 동양미래대 로봇자동화공학부) |
 | 기간 | 2026-07-17 참가 신청 → 08-24 개발계획서 제출 → 09-04 ~ 09-06 본선 |
 | 결과 | **장려상** (2026-09-06) |
-| 담당 | domon: 모션 플래닝 (MoveIt 2 설정, IK/경로 계획 노드, 모션 라이브러리, 테이블 → Octomap 장애물, 작업영역 안전 메시) |
+| 담당 | 개인: 모션 플래닝 (MoveIt 2 설정, IK/경로 계획 노드, 모션 라이브러리, 테이블 → Octomap 장애물, 작업영역 안전 메시) |
 
 FabGuard는 공장을 순찰하다 가스를 감지하면 운영자 승인을 받은 뒤 양팔로 밸브를 잠그고 배관을 교체하는 로봇입니다.
 이 저장소에는 그중 **팔을 움직이는 부분**(URDF, MoveIt 2 설정 3종, MoveIt을 구동하는 Python 노드, 인식 → Octomap 패키지)만 들어 있습니다.
@@ -31,7 +31,7 @@ FabGuard는 공장을 순찰하다 가스를 감지하면 운영자 승인을 �
 - **IK 솔버**: 세 설정 모두 TRAC-IK (`solve_type: Distance`). KDL을 쓰는 설정은 없습니다.
 - **ROS 2**: Jazzy (Ubuntu 24.04, Python 3.12) 기준입니다. `ompl_planning.yaml`이 Jazzy 형식(`planning_plugins`, `default_planning_request_adapters/...`)으로 되어 있고, 남아 있는 `.pyc`도 cpython-312입니다. `angle_solver.py`는 더 오래된 스크립트라 주석에 Humble이라고 적혀 있습니다.
 
-### 내 역할 (domon)
+### 내 역할 (개인)
 - MoveIt Setup Assistant로 `smart_moveit_config`를 생성하고, 플래너만 바꾼 `smart_star_moveit_config` (RRT\*)와 `smart_prm_moveit_config` (LazyPRM\*)를 파생시켜 튜닝했습니다.
 - `MoveGroup` 액션을 직접 호출하는 IK/경로 노드(`scripts/ik_solver*.py`)를 작성했습니다. 기능: TCP 목표 IK 이동, Pilz LIN 직선 이동, Pilz CIRC 원호 이동(밸브 회전), 관절 공간 이동, 허리 높이 이동, 컨트롤러 전환, 그리퍼 개폐, RViz 마커, PlanningScene 박스 장애물.
 - 모션 라이브러리(`hello`, `hello2`, `chicken`, `bad` 제스처)를 YAML 키프레임으로 작성했습니다.
